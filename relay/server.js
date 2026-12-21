@@ -4,7 +4,7 @@ const app=express(); app.use(express.json({limit:"16kb"}));\napp.use((req,res,ne
 const devices=new Map(), codes=new Map();
 const clean=s=>String(s||"").replace(/[^0-9]/g,"").slice(0,6);
 app.get("/healthz",(_,res)=>res.json({ok:true,service:"x6887-relay"}));
-app.post("/api/pair/start",(req,res)=>{
+app.post("/api/pair/create",(req,res)=>{\n let code; do{code=String(Math.floor(100000+Math.random()*900000))}while(codes.has(code)); const token=crypto.randomBytes(24).toString("hex"); codes.set(code,{token,expires:Date.now()+5*60*1000}); res.json({code,expiresIn:300});\n});\napp.post("/api/pair/start",(req,res)=>{
  const code=clean(req.body?.code), deviceId=String(req.body?.deviceId||"").slice(0,80);
  if(code.length!==6||!deviceId)return res.status(400).json({error:"code and deviceId required"});
  const now=Date.now(); for(const [k,v] of codes)if(v.expires<now)codes.delete(k);
