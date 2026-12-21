@@ -1,6 +1,6 @@
 import express from "express";
 import crypto from "node:crypto";
-const app=express(); app.use(express.json({limit:"16kb"}));
+const app=express(); app.use(express.json({limit:"16kb"}));\napp.use((req,res,next)=>{res.setHeader("Access-Control-Allow-Origin","https://x6887-smart-system-manager.onrender.com");res.setHeader("Access-Control-Allow-Headers","Content-Type, Authorization");res.setHeader("Access-Control-Allow-Methods","GET,POST,OPTIONS");if(req.method==="OPTIONS")return res.sendStatus(204);next()});
 const devices=new Map(), codes=new Map();
 const clean=s=>String(s||"").replace(/[^0-9]/g,"").slice(0,6);
 app.get("/healthz",(_,res)=>res.json({ok:true,service:"x6887-relay"}));
