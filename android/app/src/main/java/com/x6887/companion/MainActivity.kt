@@ -7,7 +7,7 @@ import java.util.UUID
 class MainActivity: Activity() {
  override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState)
   val box=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(32,48,32,32) }
-  box.addView(TextView(this).apply { text="X6887 Smart Manager Companion\n\nএই অ্যাপটি Website-এর সঙ্গে নিরাপদ সংযোগের পরীক্ষামূলক সহায়ক।"; textSize=20 })
+  box.addView(TextView(this).apply { text="X6887 Smart Manager Companion\n\nএই অ্যাপটি Website-এর সঙ্গে নিরাপদ সংযোগের পরীক্ষামূলক সহায়ক।"; textSize=20f })
   val code=EditText(this).apply { hint="Website pairing code (6 digit)"; inputType=2 }
   box.addView(code)
   box.addView(Button(this).apply { text="Connect & Start"; setOnClickListener {
