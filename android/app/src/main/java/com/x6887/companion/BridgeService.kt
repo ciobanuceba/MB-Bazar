@@ -23,8 +23,6 @@ class BridgeService: Service() {
    val body=JSONObject().put("code",code).put("deviceId",android.provider.Settings.Secure.getString(contentResolver,android.provider.Settings.Secure.ANDROID_ID))
    val req=Request.Builder().url("$relay/api/pair/start").post(body.toString().toRequestBody("application/json".toMediaType())).build()
    client.newCall(req).execute().use { r-> if(!r.isSuccessful)return; token=JSONObject(r.body!!.string()).getString("token") }
-   val claim=Request.Builder().url("$relay/api/pair/claim").post(JSONObject().put("code",code).toString().toRequestBody("application/json".toMediaType())).build()
-   client.newCall(claim).execute().use { r-> if(!r.isSuccessful)return; token=JSONObject(r.body!!.string()).getString("token") }
    while(running){ val t=token ?: break
     val poll=Request.Builder().url("$relay/api/device/poll").header("Authorization","Bearer $t").post("{}".toRequestBody("application/json".toMediaType())).build()
     client.newCall(poll).execute().use { r-> if(r.isSuccessful){val a=JSONObject(r.body!!.string()).getJSONArray("commands");for(i in 0 until a.length())runCommand(a.getJSONObject(i),t)} }
