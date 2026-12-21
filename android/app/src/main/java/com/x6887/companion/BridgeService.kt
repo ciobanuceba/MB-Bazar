@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.IBinder
 import android.provider.Settings
 import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 class BridgeService: Service() {
