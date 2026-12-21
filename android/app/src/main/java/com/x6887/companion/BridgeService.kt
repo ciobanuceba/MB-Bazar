@@ -10,7 +10,7 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 class BridgeService: Service() {
  private val client=OkHttpClient.Builder().callTimeout(8,TimeUnit.SECONDS).build()
- private val relay="https://x6887-relay.onrender.com"
+ private val relay="https://x6887-device-relay.onrender.com"
  private var token:String?=null
  private var running=true
  override fun onCreate(){super.onCreate(); val channel="x6887_bridge"
